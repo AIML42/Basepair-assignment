@@ -1,0 +1,23 @@
+{
+  "name": "pipeline-orchestrator",
+  "private": true,
+  "description": "Define DAG pipelines, queue executions, and watch tasks run live.",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "start": "npm install --no-audit --no-fund && npm run build && npm run serve",
+    "build": "npm run build -w web",
+    "serve": "npm run start -w server",
+    "dev": "concurrently -k -n server,web -c blue,magenta \"npm run dev -w server\" \"npm run dev -w web\"",
+    "test": "npm test -w server",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=20.10"
+  }
+}
