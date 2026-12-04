@@ -32,6 +32,12 @@ const server = app.listen(PORT, () => {
   console.info(`[server] listening on http://localhost:${PORT}  (db: ${DB_PATH})`);
   executor.start();
 });
+server.on('error', (err: NodeJS.ErrnoException) => {
+  if (err.code === 'EADDRINUSE') console.error(`[server] port ${PORT} is already in use — set PORT=<other> and retry`);
+  else console.error('[server] failed to start', err);
+  db.close();
+  process.exit(1);
+});
 
 let shuttingDown = false;
 async function shutdown(signal: string) {
