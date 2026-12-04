@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      MAX_CONCURRENT_TASKS: ${MAX_CONCURRENT_TASKS:-8}
+      MAX_CONCURRENT_RUNS: ${MAX_CONCURRENT_RUNS:-4}
+    volumes:
+      - orchestrator-data:/data
+    restart: unless-stopped
+
+volumes:
+  orchestrator-data:
